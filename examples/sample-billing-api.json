@@ -1,0 +1,39 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "EXAMPLE ONLY: invented subscriber billing API", "version": "0.0.1" },
+  "security": [{ "bearerAuth": [] }],
+  "paths": {
+    "/subscribers/{id}": {
+      "get": {
+        "operationId": "getSubscriber",
+        "summary": "Get one subscriber",
+        "responses": { "200": { "description": "ok" }, "404": { "description": "not found" } }
+      }
+    },
+    "/subscribers/{id}/invoices": {
+      "get": {
+        "operationId": "getSubscriber",
+        "responses": { "200": { "description": "ok" } }
+      },
+      "post": {
+        "summary": "Create an invoice",
+        "security": [{ "oauth2": [] }],
+        "responses": { "201": { "description": "created" } }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "summary": "Liveness probe",
+        "security": [],
+        "responses": { "200": { "description": "ok" } }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" },
+      "apiKey": { "type": "apiKey", "in": "header", "name": "X-Key" }
+    }
+  }
+}
