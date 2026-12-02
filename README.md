@@ -2,7 +2,7 @@
 
 Independent demo, not affiliated with G5 IT (cliente não diz). / Demo independente, sem ligação com a G5 IT.
 
-Lê um arquivo OpenAPI 3.x em JSON e lista problemas de contrato que costumam dar dor depois: operação sem `operationId`, rota pública sem querer, parâmetro de caminho não declarado, resposta de erro que ninguém descreveu. Node puro, sem dependências, uns 150 linhas de regras.
+Lê um arquivo OpenAPI 3.x em JSON e lista problemas de contrato que costumam dar dor depois: operação sem `operationId`, rota pública sem querer, parâmetro de caminho não declarado, resposta de erro que ninguém descreveu. Node puro, sem dependências, cerca de 100 linhas de regras.
 
 Fiz porque a vaga pede APIs REST com JWT/OAuth2 e OpenAPI. Em vez de dizer que sei, deixei uma ferramenta pequena que lê um contrato e mostra o que está frouxo.
 
@@ -38,7 +38,7 @@ O comando sai com código 1 se achar algum erro (`error`), 0 se só houver aviso
 ## What was tested
 
 - 18 testes automáticos (`node --test`), todos offline: cada regra tem pelo menos um caso, mais o código de saída da CLI e a contagem do snapshot do Petstore.
-- Rodei os 18 testes na minha máquina (Node 26) e no GitHub Actions (Node 22), ver `.github/workflows/test.yml`.
+- Rodei os 18 testes na minha máquina (Node 26). O workflow `.github/workflows/test.yml` roda os mesmos testes no GitHub Actions (Node 22).
 - Rodei a CLI à mão nos dois exemplos e conferi a saída com o arquivo.
 
 ## What was not tested
